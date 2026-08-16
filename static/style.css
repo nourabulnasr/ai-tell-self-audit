@@ -1,0 +1,229 @@
+/* AI Tell — editorial, dark, one accent. Deliberately not the palette
+   this tool exists to flag: no violet/indigo/blue, no centered hero+button,
+   no uniform equal-weight grid. */
+
+@font-face {
+  font-family: "system-serif";
+  src: local("Georgia"), local("Iowan Old Style"), local("Times New Roman");
+}
+
+:root {
+  --bg: #0e0d0c;
+  --bg-raised: #171513;
+  --ink: #f2ede6;
+  --ink-dim: #a89f92;
+  --accent: #ff5a1f;      /* one saturated accent: burnt amber/rust */
+  --accent-dim: #8a3416;
+  --line: #2a2622;
+  --cool: #6fae8f;
+  --warm: #d9a441;
+  --hot: #ff5a1f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 6rem 2rem 4rem;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: "system-serif", Georgia, serif;
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
+  line-height: 0.9;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+h1 .dot { color: var(--accent); }
+
+.dek {
+  max-width: 34rem;
+  color: var(--ink-dim);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.error {
+  color: var(--hot);
+  border: 1px solid var(--accent-dim);
+  background: rgba(255, 90, 31, 0.08);
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.upload {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 2.25rem 1.75rem;
+  border: 1px dashed var(--line);
+  background: var(--bg-raised);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.dropzone:hover { border-color: var(--accent-dim); }
+
+.dz-title { font-size: 1.05rem; }
+.dz-sub { font-size: 0.82rem; color: var(--ink-dim); }
+
+.dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.run-btn {
+  justify-self: start;
+  background: var(--accent);
+  color: #140a05;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.75rem;
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.run-btn:hover { transform: translateY(-1px); }
+.run-btn:active { transform: translateY(0); }
+
+.mode-note {
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+  border-left: 2px solid var(--line);
+  padding-left: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+.result {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.verdict-score {
+  font-family: "system-serif", Georgia, serif;
+  font-size: 5.5rem;
+  line-height: 1;
+}
+
+.verdict-hot .verdict-score { color: var(--hot); }
+.verdict-warm .verdict-score { color: var(--warm); }
+.verdict-cool .verdict-score { color: var(--cool); }
+
+.verdict-label {
+  font-size: 1.15rem;
+  color: var(--ink-dim);
+  max-width: 16rem;
+}
+
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.check {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.check:last-child { border-bottom: 1px solid var(--line); }
+
+.check-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+
+.check-name { font-size: 1rem; font-weight: 600; }
+
+.check-score {
+  font-family: "system-serif", Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--ink-dim);
+}
+
+.check.triggered .check-score { color: var(--accent); }
+
+.check-detail {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+
+.check-fix {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg-raised);
+  border-left: 2px solid var(--accent);
+}
+
+.llm-note {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+}
+
+.llm-note-label {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+.foot {
+  margin-top: 4rem;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}

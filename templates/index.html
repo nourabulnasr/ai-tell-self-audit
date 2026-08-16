@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tell — Self-Audit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <p class="kicker">Genericness audit, not origin detection</p>
+      <h1>AI&nbsp;Tell<span class="dot">.</span></h1>
+      <p class="dek">
+        Upload something you already know is AI-made. Get a scored breakdown
+        of exactly which generic tells it's carrying &mdash; and the fix for each.
+      </p>
+    </header>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form class="upload" action="/analyze" method="post" enctype="multipart/form-data">
+      <label for="image" class="dropzone">
+        <span class="dz-title">Drop an image or click to choose</span>
+        <span class="dz-sub">PNG · JPG · WEBP &nbsp;·&nbsp; up to 10MB</span>
+        <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp" required>
+      </label>
+      <button type="submit" class="run-btn">Run the audit</button>
+    </form>
+
+    {% if not llm_available %}
+      <p class="mode-note">
+        Running in heuristic mode (no ANTHROPIC_API_KEY set) &mdash;
+        scoring is deterministic, local, computer-vision based. No data leaves this machine.
+      </p>
+    {% endif %}
+
+    {% if result %}
+    <section class="result">
+      <div class="verdict verdict-{{ 'hot' if result.overall_score >= 65 else ('warm' if result.overall_score >= 35 else 'cool') }}">
+        <span class="verdict-score">{{ result.overall_score }}</span>
+        <span class="verdict-label">{{ result.verdict }}</span>
+      </div>
+
+      <ol class="checks">
+        {% for c in result.checks %}
+        <li class="check {{ 'triggered' if c.triggered else 'clear' }}">
+          <div class="check-head">
+            <span class="check-name">{{ c.label }}</span>
+            <span class="check-score">{{ c.score }}</span>
+          </div>
+          <p class="check-detail">{{ c.detail }}</p>
+          {% if c.triggered %}
+            <p class="check-fix"><strong>Fix:</strong> {{ c.fix }}</p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+
+      {% if llm_note %}
+      <div class="llm-note">
+        <p class="llm-note-label">Claude vision critique</p>
+        <p>{{ llm_note }}</p>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <footer class="foot">
+      <p>Rubric: default accent colors &middot; uncanny symmetry &middot; uniform grids &middot; dead-center composition &middot; stock-photo blandness.</p>
+    </footer>
+  </main>
+</body>
+</html>
